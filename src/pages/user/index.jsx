@@ -1,11 +1,13 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Atom } from "react-loading-indicators";
+import { useNavigate } from "react-router-dom";
 
 const User = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [users, setUsers] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -33,13 +35,13 @@ const User = () => {
     return <p className="text-center mt-10 text-red-500">Error: {error}</p>;
 
   return (
-    <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="container mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
       {users.map((user) => (
-        <div key={user.id} className="border rounded-xl bg-white">
+        <div key={user.id} className="border rounded-xl bg-white shadow-md">
           <img
             src={user.image}
             alt={user.firstName}
-            className="w-full h-48 object-cover"
+            className="w-full h-48 object-cover rounded-t-xl"
           />
 
           <div className="p-4">
@@ -64,7 +66,10 @@ const User = () => {
               {user.address.city}, {user.address.country}
             </p>
 
-            <button className="w-full bg-indigo-600 text-white py-2 rounded-lg">
+            <button
+              onClick={() => navigate(`/user/${user.id}`)}
+              className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition"
+            >
               View Profile
             </button>
           </div>
